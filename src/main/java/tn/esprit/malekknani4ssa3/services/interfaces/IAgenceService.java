@@ -7,7 +7,7 @@ import java.util.List;
 public interface IAgenceService {
     public Agence  ajouterAgence(Agence a);
     public Agence updateAgence(Agence a);
-    public Agence deleteAgence(int id);
-    public Agence getAgence(int id);
+    public void deleteAgence(Long id);
+    public Agence getAgence(Long id);
     public List<Agence> getAgences();
 }

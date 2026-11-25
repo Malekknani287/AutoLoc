@@ -22,12 +22,12 @@ public class AgenceController {
         return agenceService.updateAgence(a);
     }
     @DeleteMapping("/supprimer/{id}")
-    public void deleteAgence(@PathVariable int id) {
+    public void deleteAgence(@PathVariable Long id) {
         agenceService.deleteAgence(id);
     }
 
     @GetMapping("/get/{id}")
-    public Agence getAgence(int id) {
+    public Agence getAgence(@PathVariable Long id) {
         return agenceService.getAgence(id);
     }
     @GetMapping("/getAll")

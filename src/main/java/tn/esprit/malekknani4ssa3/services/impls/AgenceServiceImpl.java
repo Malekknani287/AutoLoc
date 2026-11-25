@@ -1,3 +1,4 @@
+
 package tn.esprit.malekknani4ssa3.services.impls;
 
 import lombok.AllArgsConstructor;
@@ -7,11 +8,12 @@ import tn.esprit.malekknani4ssa3.repositories.AgenceRepository;
 import tn.esprit.malekknani4ssa3.services.interfaces.IAgenceService;
 
 import java.util.List;
+
 @AllArgsConstructor
 @Service
 public class AgenceServiceImpl implements IAgenceService {
 
-    AgenceRepository agenceRepository;
+    private final AgenceRepository agenceRepository;
 
     @Override
     public Agence ajouterAgence(Agence a) {
@@ -24,13 +26,15 @@ public class AgenceServiceImpl implements IAgenceService {
     }
 
     @Override
-    public void deleteAgence(int id) {
+    public void deleteAgence(Long id) {
         agenceRepository.deleteById(id);
     }
 
     @Override
-    public Agence getAgence(int id) {
-        return agenceRepository.findById(id).get();
+    public Agence getAgence(Long id) {
+        return agenceRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Agence introuvable : " + id));
     }
 
     @Override
