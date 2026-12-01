@@ -41,4 +41,18 @@ public class AgenceServiceImpl implements IAgenceService {
     public List<Agence> getAgences() {
         return agenceRepository.findAll();
     }
+
+    // ===== Chap 11 : Keywords =====
+
+    // 4
+    @Override
+    public List<Agence> getAgencesByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    // 7
+    @Override
+    public List<Agence> getAgencesByNomFinissantPar(String nom) {
+        return agenceRepository.findByNomEndingWith(nom);
+    }
 }

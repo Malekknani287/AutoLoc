@@ -34,4 +34,18 @@ public class AgenceController {
     public List<Agence> getAgences() {
         return agenceService.getAgences();
     }
+
+    // ===== Chap 11 : Keywords =====
+
+    // 4. Agences situees dans une ville donnee
+    @GetMapping("/byVille/{ville}")
+    public List<Agence> getAgencesByVille(@PathVariable String ville) {
+        return agenceService.getAgencesByVille(ville);
+    }
+
+    // 7. Agences dont le nom se termine par une chaine
+    @GetMapping("/nomFinitPar/{nom}")
+    public List<Agence> getAgencesByNomFinissantPar(@PathVariable String nom) {
+        return agenceService.getAgencesByNomFinissantPar(nom);
+    }
 }

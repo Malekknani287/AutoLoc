@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import tn.esprit.malekknani4ssa3.entities.Reservation;
 import tn.esprit.malekknani4ssa3.repositories.ReservationRepository;
 import tn.esprit.malekknani4ssa3.services.interfaces.IReservationService;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @AllArgsConstructor
@@ -36,5 +38,19 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public List<Reservation> getReservations() {
         return reservationRepository.findAll();
+    }
+
+    // ===== Chap 11 : Keywords =====
+
+    // 14
+    @Override
+    public List<Reservation> getReservationsDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    // 15
+    @Override
+    public List<Reservation> getReservationsFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
     }
 }

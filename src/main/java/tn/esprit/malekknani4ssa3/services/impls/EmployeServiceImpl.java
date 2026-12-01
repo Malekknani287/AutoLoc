@@ -47,7 +47,8 @@ public class EmployeServiceImpl implements IEmployeService {
     @Transactional
     public Employe desaffecterEmploye(Long idEmploye) {
 
-        Employe employe = employeRepository.findById(idEmploye).get();
+        Employe employe = employeRepository.findById(idEmploye)
+                .orElseThrow(() -> new RuntimeException("Employe introuvable : " + idEmploye));
 
         employe.setAgence(null);
 
@@ -58,9 +59,17 @@ public class EmployeServiceImpl implements IEmployeService {
     @Transactional
     public Employe affecterEmploye(Long idEmploye, Long idAgence) {
 
-        Employe employe = employeRepository.findById(idEmploye).get();
+        Employe employe = employeRepository.findById(idEmploye)
+                .orElseThrow(() -> new RuntimeException("Employe introuvable : " + idEmploye));
 
-        Agence agence = agenceRepository.findById(idAgence).get();
+        Agence agence = agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new RuntimeException("Agence introuvable : " + idAgence));
+
+        // Un employe ne peut appartenir qu'a une seule agence :
+        // un transfert passe d'abord par une desaffectation
+        if (employe.getAgence() != null) {
+            employe = desaffecterEmploye(idEmploye);
+        }
 
         employe.setAgence(agence);
 

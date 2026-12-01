@@ -1,9 +1,12 @@
 package tn.esprit.malekknani4ssa3.controllers;
 
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.malekknani4ssa3.entities.Reservation;
 import tn.esprit.malekknani4ssa3.services.interfaces.IReservationService;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @AllArgsConstructor
@@ -36,5 +39,21 @@ public class ReservationController {
     @GetMapping("/getAll")
     public List<Reservation> getReservations() {
         return reservationService.getReservations();
+    }
+
+    // ===== Chap 11 : Keywords =====
+
+    // 14. Reservations dont la date de debut est posterieure a une date (format : yyyy-MM-dd)
+    @GetMapping("/debutApres")
+    public List<Reservation> getReservationsDebutApres(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getReservationsDebutApres(date);
+    }
+
+    // 15. Reservations dont la date de fin est anterieure a une date (format : yyyy-MM-dd)
+    @GetMapping("/finAvant")
+    public List<Reservation> getReservationsFinAvant(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getReservationsFinAvant(date);
     }
 }

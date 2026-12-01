@@ -2,6 +2,7 @@ package tn.esprit.malekknani4ssa3.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.math.BigDecimal;
 import java.util.Set;
 @Entity
@@ -35,8 +36,12 @@ public class Vehicule {
     private Set<Equipement> equipements;
 
     @OneToMany(mappedBy = "vehicule")
+    @JsonIgnore
+    @ToString.Exclude
     private Set<Maintenance> maintenances;
     @OneToMany(mappedBy = "vehicule")
+    @JsonIgnore
+    @ToString.Exclude
     private Set<Reservation> reservations;
 
 

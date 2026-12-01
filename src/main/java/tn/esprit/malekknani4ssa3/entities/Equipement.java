@@ -2,6 +2,7 @@ package tn.esprit.malekknani4ssa3.entities;
 import java.util.Set;
 import jakarta.persistence.*;
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Getter
@@ -18,5 +19,7 @@ public class Equipement {
     private String libelle;
 
     @ManyToMany(mappedBy = "equipements")
+    @JsonIgnore
+    @ToString.Exclude
     private Set<Vehicule> vehicules;
 }

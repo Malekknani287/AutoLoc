@@ -10,4 +10,8 @@ public interface IAgenceService {
     public void deleteAgence(Long id);
     public Agence getAgence(Long id);
     public List<Agence> getAgences();
+
+    // ===== Chap 11 : Keywords =====
+    public List<Agence> getAgencesByVille(String ville);          // 4
+    public List<Agence> getAgencesByNomFinissantPar(String nom);  // 7
 }
